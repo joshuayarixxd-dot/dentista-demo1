@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Dental Studio | Odontología Estética y Asistente IA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        sapphire: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#b89426',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Animaciones de Scroll (Fade In Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botón Flotante Pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .pulse-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #0284c7;
+            z-index: -1;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* Scrollbar personalizada para el chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* Typing indicator animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sapphire-600 selection:text-white">
+
+    <!-- Banner Promocional Superior -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+            Promoción del mes: <strong class="text-gold-400">Valoración inicial GRATIS</strong> o <strong class="text-gold-400">15% de descuento</strong> en Blanqueamiento LED.
+            <button onclick="openAIChat('Quiero aprovechar la promoción del blanqueamiento')" class="underline hover:text-gold-400 ml-1 transition">Agendar ahora</button>
+        </span>
+    </div>
+
+    <!-- Barra de Navegación Sticky -->
+    <nav class="sticky top-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sapphire-600 to-cyan-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-slate-900 tracking-tight block leading-none">Lumina</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-sapphire-700 font-semibold">Dental Studio</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#servicios" class="hover:text-sapphire-600 transition">Servicios</a>
+                    <a href="#galeria" class="hover:text-sapphire-600 transition">Resultados</a>
+                    <a href="#asistente-ia" class="hover:text-sapphire-600 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Asistente IA
+                    </a>
+                    <a href="#testimonios" class="hover:text-sapphire-600 transition">Testimonios</a>
+                    <a href="#contacto" class="hover:text-sapphire-600 transition">Ubicación</a>
+                </div>
+
+                <!-- CTA Header -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAIChat()" class="bg-slate-900 hover:bg-sapphire-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                        <span>Agendar Cita</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section class="relative overflow-hidden bg-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decoración sutil de fondo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-sapphire-50 blur-3xl opacity-70 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-50 blur-3xl opacity-70 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Texto Hero -->
+                <div class="lg:col-span-6 space-y-7 reveal active">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sapphire-50 border border-sapphire-100 text-sapphire-700 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-gold-400"></i>
+                        Odontología Estética & Digital
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.12]">
+                        Diseñamos la <span class="text-transparent bg-clip-text bg-gradient-to-r from-sapphire-600 to-cyan-500 italic">sonrisa</span> que siempre imaginaste.
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Atención odontológica sin dolor con tecnología de vanguardia. Resuelve tus dudas y agenda tu cita en segundos con nuestro nuevo <strong>Asistente Dental con Inteligencia Artificial</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="openAIChat()" class="bg-sapphire-600 hover:bg-sapphire-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-sapphire-600/25 hover:shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            Agendar con IA
+                        </button>
+                        <a href="#galeria" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-7 py-3.5 rounded-full font-semibold transition-all flex items-center justify-center gap-2">
+                            Ver Resultados
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mini Métricas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">+2,500</p>
+                            <p class="text-xs text-slate-500 font-medium">Sonrisas creadas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">4.9/5</p>
+                            <p class="text-xs text-slate-500 font-medium">Calificación real</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Sin dolor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen Hero -->
+                <div class="lg:col-span-6 relative reveal active">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Clínica Dental Moderna" 
+                             class="w-full h-[420px] sm:h-[500px] object-cover hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Tarjeta flotante sobre la foto -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Agenda Inteligente 24/7</p>
+                                <p class="text-sm font-bold text-slate-900">Citas disponibles hoy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios y Precios -->
+    <section id="servicios" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Nuestros Tratamientos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Servicios de Alta Especialidad</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Precios transparentes y planes de pago accesibles. Selecciona un tratamiento para agendar directamente con el asistente.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Servicio 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Limpieza Dental Ultrasónica</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Eliminación de sarro, placa bacteriana y pulido con aeropulidor para una frescura duradera y encías sanas.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-xl font-bold text-slate-900">$650 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero agendar una Limpieza Dental')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 (Destacado) -->
+                <div class="bg-slate-900 text-white rounded-3xl p-7 shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-gold-400 text-slate-900 text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider">
+                        -15% Promoción
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center mb-5">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Blanqueamiento LED</h3>
+                        <p class="text-slate-300 text-sm mt-2 leading-relaxed">Aclara hasta 4 tonos en una sola sesión de 60 minutos. Fórmula desensibilizante para proteger tu esmalte.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through block">$3,200 MXN</span>
+                            <span class="text-xl font-bold text-gold-400">$2,720 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Me interesa el Blanqueamiento LED con descuento')" class="bg-white text-slate-900 hover:bg-gold-400 px-4 py-2 rounded-full font-semibold text-xs transition flex items-center gap-1">
+                            Lo quiero <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="smile" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Ortodoncia y Brackets</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Brackets metálicos, estéticos de zafiro o alineadores invisibles para lograr una mordida perfecta.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Mensualidad desde</span>
+                            <span class="text-xl font-bold text-slate-900">$600 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero información sobre Ortodoncia y Brackets')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Diseño de Sonrisa</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Carillas de porcelana o resina de alta estética diseñadas digitalmente según la armonía de tu rostro.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Valoración</span>
+                            <span class="text-xl font-bold text-emerald-600">GRATIS</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero una valoración para Diseño de Sonrisa')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Resinas Estéticas</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Restauraciones del color exacto de tu diente para eliminar caries o reparar pequeñas fracturas sin metal.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Por pieza desde</span>
+                            <span class="text-xl font-bold text-slate-900">$800 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Necesito agendar para una Resina Dental')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 6: Urgencias -->
+                <div class="bg-gradient-to-br from-sapphire-600 to-cyan-600 text-white rounded-3xl p-7 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-5">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">¿Dolor o Urgencia Dental?</h3>
+                        <p class="text-sapphire-50 text-sm mt-2 leading-relaxed">Atención prioritaria el mismo día para dolor de muela, fracturas o infecciones. Escríbele a nuestra IA ahora.</p>
+                    </div>
+                    <div class="mt-6">
+                        <button onclick="openAIChat('Me duele una muela, necesito atención')" class="w-full bg-white text-sapphire-700 hover:bg-sapphire-50 py-3 rounded-xl font-bold text-sm transition shadow-sm">
+                            Consultar con Asistente IA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Trabajos (Resultados / Publicidad) -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Casos de Éxito</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Resultados que Hablan por Sí Solos</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">Cada sonrisa es única. Conoce algunos de los tratamientos estéticos y funcionales realizados en nuestra clínica.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Foto 1 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" 
+                         alt="Blanqueamiento LED" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Blanqueamiento LED</span>
+                        <h4 class="text-white font-bold text-lg">Aclaramiento de 4 tonos</h4>
+                        <p class="text-slate-200 text-xs mt-1">Resultado natural en una sola sesión de 60 min.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
+                         alt="Revisión y Diseño" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-cyan-300 text-xs font-bold uppercase tracking-wider">Tecnología Digital</span>
+                        <h4 class="text-white font-bold text-lg">Escaneo Intraoral 3D</h4>
+                        <p class="text-slate-200 text-xs mt-1">Precisión milimétrica sin moldes incómodos.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" 
+                         alt="Diseño de Sonrisa" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Diseño de Sonrisa</span>
+                        <h4 class="text-white font-bold text-lg">Carillas Ultrafinas</h4>
+                        <p class="text-slate-200 text-xs mt-1">Armonía estética respetando tu diente natural.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Protagonista: Asistente Inteligente de Citas con IA -->
+    <section id="asistente-ia" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Fondos decorativos -->
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-sapphire-600/20 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Info lateral -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Asistente Virtual Activo 24/7
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Agenda tu cita en segundos con nuestra <span class="text-gold-400 italic">Inteligencia Artificial</span>.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Sin esperas telefónicas. Nuestro asistente te recomienda el tratamiento ideal según tus síntomas, resuelve tus dudas sobre precios o dolor y confirma tu horario al instante con ticket digital para WhatsApp.
+                    </p>
+                    
+                    <div class="space-y-3 pt-2 text-sm text-slate-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                            <span>Respuestas instantáneas sobre tratamientos y precios.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="calendar" class="w-4 h-4"></i></div>
+                            <span>Disponibilidad de horarios en tiempo real.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="message-circle" class="w-4 h-4"></i></div>
+                            <span>Comprobante digital listo para enviar por WhatsApp.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interfaz de Chat Integrada (Desktop & Mobile) -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden text-slate-800 border border-slate-200 flex flex-col h-[560px]">
+                        <!-- Header Chat -->
+                        <div class="bg-gradient-to-r from-slate-900 to-sapphire-900 text-white px-6 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm leading-none">Asistente Dental IA</h3>
+                                    <span class="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea ahora
+                                    </span>
+                                </div>
+                            </div>
+                            <button onclick="resetChat()" title="Reiniciar conversación" class="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Cuerpo de Mensajes -->
+                        <div id="inline-chat-messages" class="flex-1 p-5 overflow-y-auto chat-scroll space-y-4 bg-slate-50">
+                            <!-- Los mensajes se inyectan con JS -->
+                        </div>
+
+                        <!-- Input Chat -->
+                        <div class="p-4 bg-white border-t border-slate-100">
+                            <form onsubmit="handleChatSubmit(event, 'inline')" class="flex gap-2">
+                                <input id="inline-chat-input" type="text" placeholder="Escribe tu duda o síntoma (ej. quiero dientes más blancos)..." 
+                                       class="flex-1 bg-slate-100 border border-transparent focus:border-sapphire-500 focus:bg-white rounded-full px-5 py-3 text-sm outline-none transition">
+                                <button type="submit" class="bg-sapphire-600 hover:bg-sapphire-700 text-white w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition shadow-sm">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-14 reveal">
+                <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Opiniones</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Lo que dicen nuestros pacientes</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Siempre le tenía miedo al dentista, pero la doctora fue súper amable y el blanqueamiento no me dolió nada. Además agendé rapidísimo por el asistente IA."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Mariana Gómez</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Excelente clínica, súper limpia y moderna. Me hice unas resinas estéticas y ni se notan. Muy puntuales con el horario que confirmé."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Carlos Mendoza</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Mi diseño de sonrisa superó mis expectativas. Me encantó que el chat me dio precios aproximados antes de ir y no hubo sorpresas."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Sofía Navarro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer, Ubicación y Horarios -->
+    <footer id="contacto" class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <!-- Marca -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-sapphire-600 flex items-center justify-center text-white">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">Lumina Dental Studio</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">Odontología estética, rehabilitación y tecnología digital para cuidar tu sonrisa con la mayor calidez.</p>
+                </div>
+
+                <!-- Ubicación -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-sapphire-500"></i> Ubicación y Contacto</h4>
+                    <p class="text-sm text-slate-400">Av. Insurgentes #1240, Col. Centro<br>Consultorio 302, Tercer Piso.</p>
+                    <p class="text-sm text-white font-medium mt-3">Tel / WhatsApp: +52 311 123 4567</p>
+                </div>
+
+                <!-- Horarios -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-sapphire-500"></i> Horarios de Atención</h4>
+                    <ul class="text-sm text-slate-400 space-y-1.5">
+                        <li class="flex justify-between"><span>Lunes a Viernes:</span> <span class="text-white">9:00 AM - 7:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sábados:</span> <span class="text-white">9:00 AM - 2:00 PM</span></li>
+                        <li class="flex justify-between"><span>Domingos:</span> <span class="text-slate-500">Cerrado (Asistente IA 24/7)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-slate-500">
+                © 2026 Lumina Dental Studio. Página de demostración diseñada con tecnología web moderna.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante Pulse para Abrir el Modal de Chat -->
+    <button onclick="toggleModalChat()" class="pulse-btn fixed bottom-6 right-6 z-50 bg-sapphire-600 hover:bg-sapphire-700 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-105" title="Abrir Asistente Dental IA">
+        <i data-lucide="bot" class="w-7 h-7"></i>
+    </button>
+
+    <!-- Modal Flotante del Asistente IA -->
+    <div id="ai-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md h-[88vh] sm:h-[620px] sm:rounded-3xl rounded-t-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-slate-900 to-sapphire-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm leading-none">Asistente Dental IA</h3>
+                        <span class="text-[11px] text-emerald-400">Listo para agendar</span>
+                    </div>
+                </div>
+                <button onclick="toggleModalChat()" class="text-slate-300 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mensajes Modal -->
+            <div id="modal-chat-messages" class="flex-1 p-4 overflow-y-auto chat-scroll space-y-4 bg-slate-50">
+                <!-- Sincronizado con JS -->
+            </div>
+
+            <!-- Input Modal -->
+            <div class="p-3.5 bg-white border-t border-slate-100">
+                <form onsubmit="handleChatSubmit(event, 'modal')" class="flex gap-2">
+                    <input id="modal-chat-input" type="text" placeholder="Escribe tu mensaje..." 
+                           class="flex-1 bg-slate-100 border border-transparent focus:border-sapphire-500 focus:bg-white rounded-full px-4 py-2.5 text-sm outline-none transition">
+                    <button type="submit" class="bg-sapphire-600 hover:bg-sapphire-700 text-white w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Puro: Animaciones + Lógica del Asistente Dental IA -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Observador para animaciones al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ==========================================
+        // LÓGICA DEL ASISTENTE DENTAL IA
+        // ==========================================
+        const state = {
+            step: 'idle', // idle, date, time, name, phone, done
+            service: '',
+            date: '',
+            time: '',
+            name: '',
+            phone: ''
+        };
+
+        const servicesList = [
+            "Limpieza Dental ($650)",
+            "Blanqueamiento LED ($2,720 Promo)",
+            "Ortodoncia / Brackets",
+            "Diseño de Sonrisa (Valoración Gratis)",
+            "Resina Estética ($800)"
+        ];
+
+        const timeSlots = [
+            { label: "09:30 AM", busy: true },
+            { label: "11:00 AM", busy: false },
+            { label: "12:30 PM", busy: true },
+            { label: "04:00 PM", busy: false },
+            { label: "05:30 PM", busy: false }
+        ];
+
+        function appendHTMLToBoth(html) {
+            const inlineBox = document.getElementById('inline-chat-messages');
+            const modalBox = document.getElementById('modal-chat-messages');
+            
+            [inlineBox, modalBox].forEach(box => {
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                box.appendChild(wrapper.firstElementChild);
+                box.scrollTop = box.scrollHeight;
+            });
+            lucide.createIcons();
+        }
+
+        function addBotMessage(text, optionsHTML = '') {
+            const html = `
+                <div class="flex gap-2.5 items-start max-w-[90%]">
+                    <div class="w-8 h-8 rounded-full bg-sapphire-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200/80 text-slate-700 px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm text-sm leading-relaxed">
+                        <div>${text}</div>
+                        ${optionsHTML ? `<div class="mt-3 flex flex-wrap gap-2">${optionsHTML}</div>` : ''}
+                    </div>
+                </div>
+            `;
+            appendHTMLToBoth(html);
+        }
+
+        function addUserMessage(text) {
+            const html = `
+                <div class="flex justify-end">
+                    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm text-sm max-w-[85%]">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            appendHTMLToBoth(html);
+        }
+
+        function initChat() {
+            document.getElementById('inline-chat-messages').innerHTML = '';
+            document.getElementById('modal-chat-messages').innerHTML = '';
+            state.step = 'idle';
+            
+            const quickBtns = `
+                <button onclick="processUserMessage('Quiero agendar una cita')" class="bg-sapphire-50 hover:bg-sapphire-100 text-sapphire-700 border border-sapphire-200 px-3 py-1.5 rounded-full text-xs font-semibold transition">Agendar cita</button>
+                <button onclick="processUserMessage('¿Cuáles son sus precios?')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-medium transition">Ver precios</button>
+                <button onclick="processUserMessage('Quiero dientes más blancos')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-medium transition">Blanqueamiento</button>
+                <button onclick="processUserMessage('Me duele una muela')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-full text-xs font-medium transition">Me duele una muela</button>
+            `;
+            addBotMessage("¡Hola! Soy el <strong>Asistente Dental IA</strong> de Lumina. Puedo resolver tus dudas sobre precios, horarios o si algún tratamiento duele, y agendar tu cita en menos de un minuto. ¿En qué te ayudo hoy?", quickBtns);
+        }
+
+        function resetChat() {
+            initChat();
+        }
+
+        function openAIChat(initialMessage = null) {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (initialMessage) {
+                processUserMessage(initialMessage);
+            }
+        }
+
+        function toggleModalChat() {
+            const modal = document.getElementById('ai-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleChatSubmit(e, source) {
+            e.preventDefault();
+            const input = document.getElementById(source === 'inline' ? 'inline-chat-input' : 'modal-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            processUserMessage(text);
+        }
+
+        function askForServices() {
+            const btns = servicesList.map(s => 
+                `<button onclick="selectService('${s}')" class="bg-sapphire-50 hover:bg-sapphire-600 hover:text-white text-sapphire-700 border border-sapphire-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${s}</button>`
+            ).join('');
+            addBotMessage("Por supuesto, ¿para qué tratamiento te gustaría agendar?", btns);
+        }
+
+        function selectService(service) {
+            addUserMessage(service);
+            state.service = service;
+            state.step = 'date';
+            
+            const daysBtns = `
+                <button onclick="selectDate('Mañana')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Mañana</button>
+                <button onclick="selectDate('Este Viernes')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Este Viernes</button>
+                <button onclick="selectDate('Este Sábado')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Este Sábado</button>
+            `;
+            setTimeout(() => {
+                addBotMessage(`Excelente elección: <strong>${service}</strong>. ¿Qué día te queda mejor? (También puedes escribir una fecha).`, daysBtns);
+            }, 400);
+        }
+
+        function selectDate(date) {
+            addUserMessage(date);
+            state.date = date;
+            state.step = 'time';
+
+            const timeBtns = timeSlots.map(slot => {
+                if (slot.busy) {
+                    return `<span class="bg-slate-100 text-slate-400 line-through px-3 py-1.5 rounded-xl text-xs cursor-not-allowed" title="Horario ocupado">${slot.label} (Ocupado)</span>`;
+                }
+                return `<button onclick="selectTime('${slot.label}')" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${slot.label}</button>`;
+            }).join('');
+
+            setTimeout(() => {
+                addBotMessage(`Estos son los horarios disponibles para <strong>${date}</strong>:`, timeBtns);
+            }, 400);
+        }
+
+        function selectTime(time) {
+            addUserMessage(time);
+            state.time = time;
+            state.step = 'name';
+            setTimeout(() => {
+                addBotMessage(`Perfecto, apartaremos las <strong>${time}</strong>. ¿Cuál es tu <strong>nombre completo</strong>?`);
+            }, 400);
+        }
+
+        function processUserMessage(text) {
+            addUserMessage(text);
+            const lower = text.toLowerCase();
+
+            // Flujo paso a paso de agendamiento
+            if (state.step === 'date') {
+                state.date = text;
+                state.step = 'time';
+                const timeBtns = timeSlots.map(slot => slot.busy 
+                    ? `<span class="bg-slate-100 text-slate-400 line-through px-3 py-1.5 rounded-xl text-xs">${slot.label}</span>`
+                    : `<button onclick="selectTime('${slot.label}')" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${slot.label}</button>`
+                ).join('');
+                setTimeout(() => addBotMessage(`Horarios disponibles para <strong>${text}</strong>:`, timeBtns), 450);
+                return;
+            }
+
+            if (state.step === 'name') {
+                state.name = text;
+                state.step = 'phone';
+                setTimeout(() => addBotMessage(`¡Mucho gusto, ${state.name}! Por último, compárteme tu número de <strong>WhatsApp o teléfono</strong> para enviarte tu confirmación.`), 450);
+                return;
+            }
+
+            if (state.step === 'phone') {
+                state.phone = text;
+                state.step = 'done';
+                showConfirmationTicket();
+                return;
+            }
+
+            // Respuestas inteligentes de IA (Dudas frecuentes y recomendaciones)
+            setTimeout(() => {
+                if (lower.includes('blanco') || lower.includes('blanqueamiento') || lower.includes('amarillo')) {
+                    addBotMessage("¡Te recomiendo nuestro <strong>Blanqueamiento LED</strong>! Aclara hasta 4 tonos en una sola sesión sin dañar el esmalte y este mes tiene <strong>15% de descuento ($2,720 MXN)</strong>.");
+                    askForServices();
+                } else if (lower.includes('duele') && lower.includes('muela')) {
+                    addBotMessage("Lamento que tengas molestias. Te recomiendo una <strong>Valoración de Urgencia (GRATIS)</strong> hoy mismo para revisar si es una caries o inflamación y quitarte el dolor de inmediato.");
+                    askForServices();
+                } else if (lower.includes('duele') || lower.includes('dolor') || lower.includes('miedo')) {
+                    addBotMessage("¡Tranquilo! En Lumina trabajamos con anestesia tópica previa y técnicas modernas para que tus tratamientos sean <strong>100% cómodos y sin dolor</strong>.");
+                    askForServices();
+                } else if (lower.includes('precio') || lower.includes('costo') || lower.includes('cuanto')) {
+                    addBotMessage("Nuestros precios de ejemplo son:<br>• <strong>Limpieza Ultrasónica:</strong> $650<br>• <strong>Blanqueamiento LED:</strong> $2,720 (promo)<br>• <strong>Resinas Estéticas:</strong> desde $800<br>• <strong>Ortodoncia:</strong> mensualidades desde $600<br>• <strong>Valoración inicial:</strong> ¡GRATIS!");
+                } else if (lower.includes('ubicacion') || lower.includes('donde') || lower.includes('direccion')) {
+                    addBotMessage("Estamos en <strong>Av. Insurgentes #1240, Col. Centro, Consultorio 302</strong>. ¿Te gustaría agendar una visita?");
+                } else if (lower.includes('horario') || lower.includes('hora') || lower.includes('abierto')) {
+                    addBotMessage("Atendemos de <strong>Lunes a Viernes de 9:00 AM a 7:00 PM</strong> y <strong>Sábados de 9:00 AM a 2:00 PM</strong>.");
+                } else {
+                    askForServices();
+                }
+            }, 450);
+        }
+
+        function showConfirmationTicket() {
+            const waText = encodeURIComponent(`Hola, acabo de agendar una cita desde el Asistente IA de Lumina Dental:\n• Paciente: ${state.name}\n• Servicio: ${state.service}\n• Día: ${state.date}\n• Hora: ${state.time}\n• Tel: ${state.phone}`);
+            const waUrl = `https://wa.me/523111234567?text=${waText}`;
+
+            const ticketHTML = `
+                <div class="bg-slate-900 text-white rounded-2xl p-4 mt-2 shadow-lg border border-slate-700 w-full">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Ticket de Cita</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">Confirmada</span>
+                    </div>
+                    <div class="space-y-1.5 text-xs">
+                        <p><span class="text-slate-400">Paciente:</span> <strong>${state.name}</strong></p>
+                        <p><span class="text-slate-400">Servicio:</span> <strong>${state.service}</strong></p>
+                        <p><span class="text-slate-400">Fecha y Hora:</span> <strong>${state.date} - ${state.time}</strong></p>
+                        <p><span class="text-slate-400">Teléfono:</span> <strong>${state.phone}</strong></p>
+                    </div>
+                    <a href="${waUrl}" target="_blank" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp
+                    </a>
+                </div>
+            `;
+            addBotMessage("¡Listo! Tu cita ha quedado registrada con éxito. Aquí tienes tu comprobante digital:", ticketHTML);
+        }
+
+        // Arrancar chat al cargar la página
+        initChat();
+    </script>
+</body>
+</html>
